@@ -1,52 +1,155 @@
-# Mental Health Tracker project
+# 🧠 Mental Health Tracker
 
-# Mental Health Tracker
+A machine learning project that analyzes mental and substance use disorder data across countries and years, and predicts the share of disease burden attributable to mental disorders using regression models.
 
+## 📌 Project Overview
 
-This project aims to develop a mental health tracker using machine learning algorithms to predict and evaluate mental health outcomes. The project utilizes regression algorithms to build predictive models and assess their performance on both training and testing datasets.
+The project combines historical mental health datasets, preprocesses the data, and compares multiple regression algorithms using hyperparameter tuning and performance metrics.
 
-## Dataset
+The target variable represents the percentage of total disability-adjusted life years (DALYs) attributable to mental disorders. This is a population-level prediction project, not an individual mental health diagnostic tool.
 
-The mental health tracker utilizes a dataset containing features and corresponding mental health outcomes. The dataset is divided into two sets: the training set (xtrain, ytrain) used to train the models, and the testing set (xtest, ytest) used to evaluate the models' performance.
+## ✨ Key Features
 
-## Regression Algorithms
+- Integration of two mental health datasets
+- Data preprocessing and categorical encoding
+- 80:20 training and testing split
+- Comparison of five regression algorithms
+- Hyperparameter tuning using GridSearchCV
+- Five-fold cross-validation
+- Model evaluation using MSE, RMSE and R²
 
-The following regression algorithms are evaluated in this project:
+## 🛠️ Tech Stack
 
-- Linear Regression
-- Ridge Regression
-- Lasso Regression
-- Support Vector Regression (SVR)
-- Random Forest Regression
+- Python
+- Pandas
+- NumPy
+- Scikit-learn
+- Matplotlib
+- Seaborn
+- Jupyter Notebook
+- GitHub Actions
 
-For each algorithm, a grid search is performed to find the optimal hyperparameters using cross-validation. The evaluation metric used is the root mean squared error (RMSE), and the models are assessed using k-fold cross-validation (k=5).
+## 📂 Project Structure
 
-## Evaluation
+```text
+Mental-Health-Tracker/
+├── .github/
+│   └── workflows/
+│       └── python-package.yml
+├── .gitignore
+├── Mental Health Tracker .py
+├── Mental Health Tracker.ipynb
+├── mental and substance use as share of disease.csv
+├── prevalence by mental and substance use disorder.csv
+└── README.md
+```
 
-The best performing regression algorithm is determined based on the lowest RMSE on the training set. The model with the lowest RMSE is selected as the best regressor and evaluated on the testing set.
+## 📊 Dataset
 
-The following metrics are used to evaluate the models:
+The project uses two historical datasets covering 1990–2019.
 
-- Mean Squared Error (MSE): Measures the average squared difference between the predicted and actual values.
-- RMSE: Represents the square root of the MSE and provides a more interpretable error metric.
-- R2 Score: Indicates the proportion of variance in the target variable explained by the model.
+### 1. Mental and Substance Use as Share of Disease
 
-## Results
+Contains country-wise and year-wise data on the percentage of DALYs attributable to mental disorders.
 
-The model performance is assessed separately for the training and testing sets. The results provide insights into how well the selected regressor performs on both datasets.
+### 2. Prevalence by Mental and Substance Use Disorder
 
-The model performance for the training set:
-- MSE: [MSE value]
-- RMSE: [RMSE value]
-- R2 Score: [R2 score value]
+Contains age-standardized prevalence percentages for:
 
-The model performance for the testing set:
-- MSE: [MSE value]
-- RMSE: [RMSE value]
-- R2 Score: [R2 score value]
+- Schizophrenia
+- Bipolar disorder
+- Eating disorders
+- Anxiety disorders
+- Drug use disorders
+- Depressive disorders
+- Alcohol use disorders
 
-Please note that the code is not included in this README file but can be found in the corresponding code files.
+**Target variable:** Mental disorders as a percentage of total DALYs.
 
-For more details and to run the code, please refer to the code files in this repository.
+## 🤖 Machine Learning Models
 
-Feel free to reach out if you have any questions or need further assistance.
+| Algorithm | Hyperparameter tuning |
+|---|---|
+| Linear Regression | Default parameters |
+| Ridge Regression | Alpha |
+| Lasso Regression | Alpha |
+| Support Vector Regression | C, kernel |
+| Random Forest Regression | Number of estimators |
+
+GridSearchCV uses five-fold cross-validation with negative mean squared error as its scoring function. The script selects the final estimator based on the lowest training RMSE among the tuned models.
+
+## ⚙️ Installation and Setup
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/YOUR_USERNAME/Mental-Health-Tracker.git
+cd Mental-Health-Tracker
+```
+
+### 2. Create a virtual environment
+
+```bash
+python -m venv .venv
+```
+
+Activate it on Windows PowerShell:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+On macOS or Linux:
+
+```bash
+source .venv/bin/activate
+```
+
+### 3. Install dependencies
+
+```bash
+pip install numpy pandas scikit-learn matplotlib seaborn jupyter
+```
+
+### 4. Run the project
+
+For the Python script:
+
+```bash
+python "Mental Health Tracker .py"
+```
+
+Alternatively, open the notebook:
+
+```bash
+jupyter notebook "Mental Health Tracker.ipynb"
+```
+
+The Python script currently loads the datasets from remote GitHub URLs, so an internet connection is required.
+
+## 📈 Model Evaluation
+
+The selected model is evaluated separately on training and testing data using:
+
+- **MSE:** Mean squared prediction error.
+- **RMSE:** Square root of mean squared error.
+- **R² Score:** Measures how well the model explains variation in the target variable.
+
+The script prints the metrics for both datasets after execution.
+
+## 🔄 CI/CD
+
+The repository includes a GitHub Actions workflow configured for Python 3.9, 3.10 and 3.11, with Flake8 linting and a pytest step.
+
+## 🔮 Future Improvements
+
+- Load the included CSV files locally.
+- Add a `requirements.txt` file.
+- Select models using cross-validation scores rather than training RMSE.
+- Add feature importance and visualizations.
+- Build an interactive Streamlit dashboard.
+- Add automated unit tests.
+
+## 📜 Disclaimer
+
+This project is intended for educational and research purposes. Its predictions should not be used for clinical diagnosis or individual medical decisions.
